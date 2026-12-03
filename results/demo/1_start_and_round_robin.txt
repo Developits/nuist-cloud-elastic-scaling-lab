@@ -1,0 +1,28 @@
+$ docker compose up -d --scale app=4 2>&1 | tail -n 6
+ Container scaling-lab-app-2  Starting
+ Container scaling-lab-app-2  Started
+ Container scaling-lab-app-3  Starting
+ Container scaling-lab-app-3  Started
+ Container scaling-lab-app-4  Starting
+ Container scaling-lab-app-4  Started
+
+$ docker compose restart lb >/dev/null 2>&1; sleep 4
+
+$ docker compose ps --format 'table {{.Name}}\t{{.Image}}\t{{.Status}}'
+NAME                IMAGE               STATUS
+scaling-lab-app-1   scaling-lab-app     Up 5 minutes
+scaling-lab-app-2   scaling-lab-app     Up 6 seconds
+scaling-lab-app-3   scaling-lab-app     Up 5 seconds
+scaling-lab-app-4   scaling-lab-app     Up 5 seconds
+scaling-lab-lb-1    nginx:1.27-alpine   Up 4 seconds
+
+$ for i in $(seq 8); do curl -s http://127.0.0.1:8080/work; done
+8ab627f95b11 ab0d6b3d
+b4da7f3ffc39 ab0d6b3d
+1b1e0f111357 ab0d6b3d
+c572ddbf2098 ab0d6b3d
+8ab627f95b11 ab0d6b3d
+b4da7f3ffc39 ab0d6b3d
+1b1e0f111357 ab0d6b3d
+c572ddbf2098 ab0d6b3d
+

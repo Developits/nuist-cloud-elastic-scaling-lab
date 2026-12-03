@@ -1,0 +1,33 @@
+$ python3 autoscaler.py results/demo/demo_scaler.csv 285 &   # load: 4 users 30 s, 40 users 100 s, 4 users 150 s
+   2.7s  n=1  cpu=  0.0%  
+  10.3s  n=1  cpu= 32.0%  
+  17.9s  n=1  cpu= 31.6%  
+  25.5s  n=1  cpu= 28.6%  
+  34.1s  n=1  cpu= 31.1%  
+  41.7s  n=1  cpu=105.0%  
+  51.9s  n=1  cpu=105.7%  scale-out 1->2
+  59.5s  n=2  cpu= 92.9%  
+  67.1s  n=2  cpu= 97.8%  
+  76.9s  n=2  cpu= 96.0%  scale-out 2->3
+  84.5s  n=3  cpu= 97.3%  
+  92.2s  n=3  cpu=101.3%  
+ 102.1s  n=3  cpu= 94.5%  scale-out 3->4
+ 109.7s  n=4  cpu= 96.4%  
+ 117.4s  n=4  cpu= 94.8%  
+ 125.0s  n=4  cpu= 94.9%  
+ 132.7s  n=4  cpu= 92.4%  
+ 140.3s  n=4  cpu=  7.4%  
+ 147.9s  n=4  cpu=  8.2%  
+ 155.6s  n=4  cpu=  8.0%  
+ 175.3s  n=4  cpu=  6.7%  scale-in 4->3
+ 182.9s  n=3  cpu=  4.7%  
+ 190.6s  n=3  cpu=  6.0%  
+ 198.1s  n=3  cpu= 10.2%  
+ 217.9s  n=3  cpu= 10.5%  scale-in 3->2
+ 225.5s  n=2  cpu=  3.7%  
+ 233.1s  n=2  cpu=  3.5%  
+ 240.7s  n=2  cpu= 14.4%  
+ 260.4s  n=2  cpu= 13.6%  scale-in 2->1
+ 268.0s  n=1  cpu=  0.0%  
+ 275.6s  n=1  cpu=  0.0%  
+ 283.2s  n=1  cpu= 26.1%  

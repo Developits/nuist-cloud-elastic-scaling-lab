@@ -1,0 +1,47 @@
+
+Summary:
+  Total:	20.0164 secs
+  Slowest:	17.7574 secs
+  Fastest:	0.2535 secs
+  Average:	4.1352 secs
+  Requests/sec:	16.7362
+  
+  Total data:	6864 bytes
+  Size/request:	22 bytes
+
+Response time histogram:
+  0.254 [1]	|
+  2.004 [51]	|■■■■■■■■■■■■■■■■■
+  3.754 [119]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  5.505 [94]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  7.255 [25]	|■■■■■■■■
+  9.005 [6]	|■■
+  10.756 [2]	|■
+  12.506 [1]	|
+  14.257 [2]	|■
+  16.007 [0]	|
+  17.757 [11]	|■■■■
+
+
+Latency distribution:
+  10% in 1.7090 secs
+  25% in 2.3848 secs
+  50% in 3.4158 secs
+  75% in 4.6598 secs
+  90% in 6.2986 secs
+  95% in 10.5659 secs
+  99% in 17.7343 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0109 secs, 0.2535 secs, 17.7574 secs
+  DNS-lookup:	0.0035 secs, 0.0000 secs, 0.0456 secs
+  req write:	0.0004 secs, 0.0000 secs, 0.0061 secs
+  resp wait:	4.1230 secs, 0.2533 secs, 17.7068 secs
+  resp read:	0.0002 secs, 0.0000 secs, 0.0047 secs
+
+Status code distribution:
+  [200]	312 responses
+
+Error distribution:
+  [23]	Get http://lb/work: net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+

@@ -1,0 +1,7 @@
+$ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}'
+NAME                 CPU %     MEM USAGE / LIMIT
+scaling-lab-app-4    85.46%    15.04MiB / 128MiB
+scaling-lab-app-3    90.28%    15.14MiB / 128MiB
+scaling-lab-app-2    88.67%    15.25MiB / 128MiB
+scaling-lab-lb-1     4.97%     4.562MiB / 64MiB
+scaling-lab-app-1    88.64%    16.46MiB / 128MiB

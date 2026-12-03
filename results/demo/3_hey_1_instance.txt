@@ -1,0 +1,28 @@
+$ docker compose up -d --scale app=1 >/dev/null 2>&1; docker compose restart lb >/dev/null 2>&1; sleep 4
+
+$ docker run --rm --network scaling-lab_default williamyeh/hey -z 5s -c 10 http://lb/work >/dev/null
+
+$ docker run --rm --network scaling-lab_default williamyeh/hey -z 15s -c 20 -t 20 http://lb/work | head -n 22
+
+Summary:
+  Total:	15.5217 secs
+  Slowest:	2.4518 secs
+  Fastest:	0.0719 secs
+  Average:	0.5846 secs
+  Requests/sec:	33.8237
+  
+  Total data:	11550 bytes
+  Size/request:	22 bytes
+
+Response time histogram:
+  0.072 [1]	|
+  0.310 [140]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.548 [146]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.786 [119]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.024 [61]	|■■■■■■■■■■■■■■■■■
+  1.262 [26]	|■■■■■■■
+  1.500 [18]	|■■■■■
+  1.738 [7]	|■■
+  1.976 [3]	|■
+  2.214 [3]	|■
+

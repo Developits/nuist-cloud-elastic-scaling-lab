@@ -1,0 +1,26 @@
+$ docker run --rm --network scaling-lab_default williamyeh/hey -z 5s -c 10 http://lb/work >/dev/null
+
+$ docker run --rm --network scaling-lab_default williamyeh/hey -z 15s -c 20 -t 20 http://lb/work | head -n 22
+
+Summary:
+  Total:	15.1418 secs
+  Slowest:	0.8652 secs
+  Fastest:	0.0113 secs
+  Average:	0.1113 secs
+  Requests/sec:	178.7110
+  
+  Total data:	59532 bytes
+  Size/request:	22 bytes
+
+Response time histogram:
+  0.011 [1]	|
+  0.097 [1654]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.182 [710]	|■■■■■■■■■■■■■■■■■
+  0.267 [203]	|■■■■■
+  0.353 [72]	|■■
+  0.438 [29]	|■
+  0.524 [21]	|■
+  0.609 [10]	|
+  0.694 [5]	|
+  0.780 [0]	|
+
